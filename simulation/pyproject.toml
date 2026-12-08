@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "y1-gpu-mig-simulation"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "matplotlib", "PyYAML"]
+
+[project.optional-dependencies]
+training = ["torch", "transformers<5", "peft", "accelerate"]
+test = ["pytest", "torch"]
+
+[tool.setuptools.packages.find]
+include = ["gpu_mig_sim*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

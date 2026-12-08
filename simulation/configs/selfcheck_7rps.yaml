@@ -1,0 +1,27 @@
+# Year-one self-check using the existing high-load trace (S3).
+name: selfcheck_7rps
+jobs: null
+cluster:
+  layout: balanced_v2
+  gpus_per_type:
+    A100-80GB/1g.20gb: 1
+    A100-80GB/3g.40gb: 5
+    H100-80GB/1g.20gb: 1
+    H100-80GB/3g.40gb: 5
+    RTX-PRO-6000-Blackwell-96GB/1g.24gb: 5
+    RTX-PRO-6000-Blackwell-96GB/2g.48gb: 4
+workload: {version: job_lifecycle_v1, training_fraction: 0.5, inference_requests: 1}
+admission:
+  training: {cpu_request: 4, host_memory: 16, cpu_demand: 12}
+  inference: {cpu_request: 2, host_memory: 8, cpu_demand: 8}
+simulation_workers: 8
+trace_seeds: [11, 22, 33, 44, 55]
+policies: [rr, sq, proposed]
+scenarios:
+  - {id: S3, rps: 7, mode: isolated, arrival_duration_s: 60}
+measurement:
+  metric: mig_occupancy
+  window_kind: absolute
+  window_start_seconds: 20
+  window_end_seconds: 50
+  bin_seconds: 1.0

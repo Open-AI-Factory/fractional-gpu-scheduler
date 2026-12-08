@@ -1,0 +1,26 @@
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# 로컬 시험 입력과 실행 결과
+inputs/
+outputs/
+data/
+datasets/
+traces/
+runs/
+model/
+checkpoints/
+slm_job_types_*/
+selfcheck_7rps*/
+*.csv
+*.jsonl
+*.parquet
+*.safetensors
+*.pt
+*.pth
